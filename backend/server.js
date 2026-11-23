@@ -1,5 +1,7 @@
 const path = require('path');
 require('dotenv').config({ path: path.join(__dirname, '..', '.env') });
+process.on('uncaughtException', (err) => console.error('UNCAUGHT:', err));
+process.on('unhandledRejection', (err) => console.error('UNHANDLED:', err));
 const express = require('express');
 const session = require('express-session');
 const { requireAuth } = require('./middleware/auth');
